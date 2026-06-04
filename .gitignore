@@ -1,0 +1,25 @@
+# 临时文件
+*.tmp
+*.temp
+*.log
+
+# Windows 系统文件
+Thumbs.db
+Desktop.ini
+
+# IDE 和编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 编译产物
+bin/
+obj/
+*.exe
+
+# 依赖目录
+node_modules/
+__pycache__/
+.venv/
+venv/
