@@ -1,0 +1,6 @@
+interface:
+  display_name: "磁盘清理助手"
+  short_description: "扫描磁盘，识别可清理文件"
+  default_prompt: "Use $disk-cleaner to scan my computer and identify files that can be safely cleaned to free up disk space"
+policy:
+  allow_implicit_invocation: true
