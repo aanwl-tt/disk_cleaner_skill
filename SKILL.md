@@ -73,6 +73,31 @@ Common issues:
    - **review** (old downloads, large files, duplicates): present the list for user decision.
 4. Run `-DryRun` to preview cleanup, then `-Cleanup` only after user confirms.
 
+## Beyond the script scan (important)
+
+Field experience (2026-09): the script found 3.4 GB while the real reclaim was 29 GB.
+The script covers only a fraction — always complement it with:
+
+1. **Directory size ranking** of `%LOCALAPPDATA%`, `%APPDATA%`, and each drive root
+   (dirs ≥0.3 GB), then classify each: pure cache / migratable data / app program.
+2. **Known-folder redirection**: Desktop/Documents may point anywhere (e.g. `C:\Desktop`).
+   Resolve real paths via `HKCU:\...\Explorer\User Shell Folders` before assuming
+   `%USERPROFILE%\Desktop`. Redirected folders are often the single biggest win.
+3. **Unfinished download patterns** (`*.baiduyun.p.downloading`, `*.td`, `*.crdownload`,
+   `*.part`) can be 10+ GB single files — scan user data folders for them.
+4. **Residual detection pitfalls**: Steam games register no uninstall entry (check
+   `libraryfolders.vdf` first); old/new app versions coexist (e.g. WeChat vs xwechat);
+   locked files → delete unlocked siblings, leave locked ones for post-reboot manual delete.
+5. **Migration protocol**: copy (robocopy /MT for many small files; node_modules makes
+   Explorer appear stuck at 0%) → verify (file count + total size + per-file diff) →
+   only then delete the source. Consider excluding node_modules (regenerable via npm install).
+6. **Elevation**: DISM/vssadmin/Program Files need admin. Keep elevated steps as a
+   separate opt-in phase; offer zero-risk alternatives (move instead of delete).
+7. **Temp cleanup**: iterate children with per-item try/catch (in-use files skip
+   naturally); measure before/after and report the actual freed amount.
+
+See [references/field_lessons.md](references/field_lessons.md) for the full write-up.
+
 ## Cleanup safety rules
 
 - NEVER delete files without explicit user confirmation.

@@ -23,8 +23,32 @@
 | `%APPDATA%\npm-cache` | npm cache |
 | `%LOCALAPPDATA%\conda\conda\pkgs` | conda package cache |
 | `%LOCALAPPDATA%\yarn\Cache` | yarn cache |
+| `%LOCALAPPDATA%\NuGet\http-cache` | NuGet HTTP cache (keep `global-packages`) |
+| `%LOCALAPPDATA%\pnpm\store` | pnpm content store |
 | `%USERPROFILE%\.cache\huggingface` | HuggingFace model cache |
 | `%USERPROFILE%\.cache\torch` | PyTorch hub cache |
+
+### app_cache — Safe (added 2026-09, see references/field_lessons.md)
+| Path | Description |
+|------|-------------|
+| `%APPDATA%\Code\CachedExtensionVSIXs` | VS Code extension install packages |
+| `%USERPROFILE%\.cache\codex-runtimes` | Codex CLI runtime cache (re-downloads) |
+| `%LOCALAPPDATA%\CrashDumps` | App crash dumps |
+| `%LOCALAPPDATA%\NVIDIA\GLCache` / `DXCache` | NVIDIA shader caches (rebuild) |
+| `%LOCALAPPDATA%\D3DSCache` | Direct3D shader cache |
+| `%LOCALAPPDATA%\*-updater` / `*updater*` | Per-app updater download leftovers |
+| `**\Saved\*.ushaderprecache` | Unreal Engine shader precache (game saves stay) |
+
+### incomplete_downloads — Review (added 2026-09)
+| Pattern | Description |
+|---------|-------------|
+| `*.baiduyun.p.downloading` | Baidu Netdisk unfinished download (can be huge) |
+| `*.td` / `*.td.cfg` | Thunder/迅雷 unfinished download |
+| `*.crdownload` | Chrome unfinished download |
+| `*.part` | Firefox/FDM unfinished download |
+
+Half-finished downloads cannot be resumed by moving; delete and re-download.
+Known to reach 10+ GB in a single file — always scan user data folders for these.
 
 ### windows_update — Moderate
 | Path | Description |
